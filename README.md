@@ -80,7 +80,7 @@ Then start Neovim, or run `:restart` if it is open. A plugin that was added is d
     ├── center.lua         Shows the line a little above the middle after a jump
     ├── plugins.lua        fzf-lua: find files and search text
     ├── lsp.lua            Language servers: errors, go to definition, completion
-    ├── colors.lua         Color scheme: catppuccin-latte by day, terafox at night, plus others to try
+    ├── colors.lua         Color scheme: catppuccin-latte by day, duskfox at night, plus others to try
     ├── treesitter.lua     Detailed syntax highlighting with tree-sitter
     ├── diff.lua           Git changes inside the file, jumps between them
     ├── jumps.lua          [m and ]m land on function and class names
