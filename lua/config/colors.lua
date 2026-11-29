@@ -59,23 +59,23 @@ end
 -- After every color scheme load, like the green above.
 vim.api.nvim_create_autocmd("ColorScheme", { callback = recolor_selection })
 
--- Light catppuccin-latte by day, dark duskfox at night. macOS switches between
+-- Light catppuccin-latte by day, dark terafox at night. macOS switches between
 -- light and dark by the time of day (Appearance: Auto), iTerm switches its
--- colors with it, and on start Neovim reads the terminal's background into
--- the 'background' option. duskfox is dark only, so it can't follow the
--- terminal on its own.
+-- colors with it, and Neovim reads the terminal's background into the
+-- 'background' option: on start, and again when iTerm reports a switch.
+-- terafox is dark only, so it can't follow the terminal on its own.
 local function match_terminal()
   if vim.o.background == "light" then
     vim.cmd.colorscheme("catppuccin-latte")
   else
-    vim.cmd.colorscheme("duskfox")
+    vim.cmd.colorscheme("terafox")
   end
 end
 
 -- Pick again whenever 'background' changes. A color scheme sets it too while
 -- it loads, such as dayfox to light, but a :colorscheme command does nothing
 -- while another scheme is loading, so trying schemes with :FzfLua
--- colorschemes still works. A light/dark switch picks one of the two again,
+-- colorschemes still works. A terminal switch picks one of the two again,
 -- even after another scheme was kept with Enter.
 vim.api.nvim_create_autocmd("OptionSet", {
   pattern = "background",
@@ -85,35 +85,15 @@ vim.api.nvim_create_autocmd("OptionSet", {
   callback = match_terminal,
 })
 
--- While Neovim runs, it hears of a switch only if the terminal reports one
--- (DEC mode 2031), and iTerm doesn't. So ask macOS itself:
--- `defaults read -g AppleInterfaceStyle` prints "Dark" in dark mode and
--- fails in light mode. Setting 'background' runs the autocommand above.
-local function follow_macos()
-  vim.system(
-    { "defaults", "read", "-g", "AppleInterfaceStyle" },
-    { text = true },
-    function(result)
-      local background = (result.stdout or ""):match("Dark") and "dark" or "light"
-      -- This callback runs outside Neovim's main loop, where options can't
-      -- be set, so the change waits for the loop.
-      vim.schedule(function()
-        if vim.o.background ~= background then
-          vim.o.background = background
-        end
-      end)
-    end
-  )
+-- Switch it on once startup is over. Neovim stops following the terminal if
+-- the config sets 'background' itself, and it checks that when startup ends.
+-- catppuccin-latte sets 'background' in a way that counts as the config's,
+-- so picking it during startup froze Neovim in light colors after dark
+-- came. To go back to one scheme that follows the terminal, delete the
+-- lines above and put vim.cmd.colorscheme("vscode") here.
+if vim.v.vim_did_enter == 1 then
+  -- The config is sourced again in a running Neovim.
+  match_terminal()
+else
+  vim.api.nvim_create_autocmd("VimEnter", { once = true, nested = true, callback = match_terminal })
 end
-
--- Ask when iTerm sends SIGWINCH, the "window changed" signal: it sends one
--- when macOS switches between light and dark. Ask also when the window gets
--- the focus back, in case the signal didn't come.
-if vim.fn.has("mac") == 1 then
-  vim.api.nvim_create_autocmd("Signal", { pattern = "SIGWINCH", callback = follow_macos })
-  vim.api.nvim_create_autocmd("FocusGained", { callback = follow_macos })
-end
-
--- Switch it on. To go back to one scheme that follows the terminal, delete
--- the lines above and put vim.cmd.colorscheme("vscode") here.
-match_terminal()
