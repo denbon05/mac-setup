@@ -59,8 +59,32 @@ end
 -- After every color scheme load, like the green above.
 vim.api.nvim_create_autocmd("ColorScheme", { callback = recolor_selection })
 
--- Switch it on. terafox is dark only and stays dark in a light terminal too.
--- It has no light version; for light mode try dayfox (same family) or shine
--- (built into Neovim). To go back to a scheme that follows the terminal, put
--- "vscode" here.
-vim.cmd.colorscheme("terafox")
+-- Light catppuccin-latte by day, dark terafox at night. macOS switches between
+-- light and dark by the time of day (Appearance: Auto), iTerm switches its
+-- colors with it, and Neovim reads the terminal's background into the
+-- 'background' option: on start, and again when iTerm reports a switch.
+-- terafox is dark only, so it can't follow the terminal on its own.
+local function match_terminal()
+  if vim.o.background == "light" then
+    vim.cmd.colorscheme("catppuccin-latte")
+  else
+    vim.cmd.colorscheme("terafox")
+  end
+end
+
+-- Pick again whenever 'background' changes. A color scheme sets it too while
+-- it loads, such as dayfox to light, but a :colorscheme command does nothing
+-- while another scheme is loading, so trying schemes with :FzfLua
+-- colorschemes still works. A terminal switch picks one of the two again,
+-- even after another scheme was kept with Enter.
+vim.api.nvim_create_autocmd("OptionSet", {
+  pattern = "background",
+  -- Let the scheme it loads run its own autocommands, such as the selection
+  -- color above. Without it, Neovim skips the events a callback causes.
+  nested = true,
+  callback = match_terminal,
+})
+
+-- Switch it on. To go back to one scheme that follows the terminal, delete
+-- the lines above and put vim.cmd.colorscheme("vscode") here.
+match_terminal()

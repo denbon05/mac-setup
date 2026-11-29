@@ -20,6 +20,15 @@ o.cursorline = true
 -- Keep at least 8 lines visible above and below the cursor when scrolling.
 o.scrolloff = 8
 
+-- A line wider than the window continues on the next row (Neovim does that by
+-- default). Break it at a space or a punctuation mark, never inside a word.
+-- Only the screen changes: the file keeps one long line.
+o.linebreak = true
+
+-- The continued part starts at the line's indent, not at the left edge, so a
+-- wrapped line inside a function still looks like part of it.
+o.breakindent = true
+
 -- Make search ignore upper and lower case...
 o.ignorecase = true
 

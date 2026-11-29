@@ -44,7 +44,10 @@ Inside a search window: type to narrow the list, `Ctrl-j` / `Ctrl-k` or the arro
 Shift-Down / Shift-Up                Scroll the preview by half a page
 Option-Shift-Down / Option-Shift-Up  Scroll the preview by a line
 F4                                   Hide or show the preview
+Option + drag                        Select text there for Cmd-c (iTerm selects)
 ```
+
+A click or a drag without `Option` moves the cursor into the preview, which is a plain window: `y` copies the selection, `Esc` doesn't close the search there. `:q` closes the preview, then `Esc` closes the list.
 
 In the `Space` `g` list only:
 
@@ -130,6 +133,10 @@ Esc ★               Clear the search highlights
 %                   Jump from a bracket ( [ { to its pair and back. Not on a
                     bracket: to the next one on the line. d% deletes up to
                     the pair, v% selects it
+[( / ])             Jump back to the ( the cursor is inside / forward to its
+                    ). [{ / ]} do the same for { }. In f(a, [1, 2]) with the
+                    cursor on 2, [( lands on the ( after f. No such jump for
+                    [ ]: use % or f[
 } / {               Jump to the next / previous empty line
 Ctrl-e / Ctrl-y     Scroll the text one line down / up. The cursor stays on
                     its line. 5 Ctrl-e scrolls five lines
