@@ -119,6 +119,26 @@ map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save" })
 -- Tap Space, then e, to show or hide the file list on the left.
 map("n", "<leader>e", "<cmd>20Lexplore<CR>", { desc = "File explorer" })
 
+-- Tap Space, then Shift-e, to show the file list at the folder of the open
+-- file, with the cursor on that file. An open list moves to that folder.
+map("n", "<leader>E", function()
+  -- The open file's name without its folder, e.g. "llm.py". Read it before
+  -- the list takes over the window.
+  local file_name = vim.fn.expand("%:t")
+  -- %:p:h is the open file's folder: the full path (:p), its last part,
+  -- the file name, cut off (:h, "head").
+  vim.cmd("20Lexplore %:p:h")
+  -- The list is the leftmost window, window 1. Go there.
+  vim.cmd("1wincmd w")
+  if file_name ~= "" then
+    -- Put the cursor on the line that ends with the name. \V reads the name
+    -- literally (the dot in "llm.py" is just a dot); the start of the line
+    -- or a space before it keeps "llm.py" from matching "xllm.py".
+    local name = vim.fn.escape(file_name, "\\")
+    vim.fn.search("\\V\\(\\^\\|\\s\\)" .. name .. "\\$", "cw")
+  end
+end, { desc = "File explorer at this file" })
+
 -- Tap Space, then v, to split the window in two, side by side ("vertical").
 -- The new window opens on the right and shows the same file.
 map("n", "<leader>v", "<cmd>vsplit<CR>", { desc = "Split side by side" })

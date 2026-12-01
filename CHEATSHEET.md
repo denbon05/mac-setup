@@ -27,6 +27,7 @@ Space b ★        Pick one of the open files
 Space g ★        List the files changed since the last commit, with the diff
                  on the right. Opens the view I used last (Ctrl-r / s / a)
 Space e ★        Show or hide the file list on the left
+Space E          The file list at the open file's folder, cursor on the file
 gf               Open the file whose path is under the cursor. On a markdown
                  link with #heading it lands on that heading. Ctrl-o goes back
 gx               Open the path or link under the cursor in its macOS app or

@@ -38,4 +38,28 @@ return function()
       break
     end
   end
+
+  -- Near the end of a file, zz and the scrolling above leave empty rows under
+  -- the last line. Scroll the text back down until the last line sits on the
+  -- bottom row: the cursor then lands lower than the spot, and no rows are
+  -- wasted. Near the start of a file, the top line is line 1: nothing to do.
+  local height = vim.api.nvim_win_get_height(0)
+  while vim.fn.line("w0") > 1 do
+    -- The rows the lines from the top of the window to the end of the file
+    -- take on screen. A wrapped line takes several.
+    local first_row = vim.fn.line("w0") - 1
+    local rows = vim.api.nvim_win_text_height(0, { start_row = first_row })
+    if rows.all >= height then
+      break
+    end
+    local before = vim.fn.winsaveview()
+    -- "\25" is Ctrl-y: the text moves down a line. If a long wrapped line
+    -- coming in at the top pushed the cursor's line out at the bottom,
+    -- Neovim would move the cursor up. Undo that step and stop.
+    vim.cmd("normal! \25")
+    if vim.fn.winsaveview().lnum ~= before.lnum then
+      vim.fn.winrestview(before)
+      break
+    end
+  end
 end
