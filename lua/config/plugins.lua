@@ -27,6 +27,11 @@ fzf.setup({
   },
   -- Options for the file search only (Space f and Space Shift-f).
   files = {
+    -- Rank matches by fzf's general rules, not its rules for paths. Each line
+    -- starts with a file icon, and the path rules count a match after the
+    -- icon's space less than one after a "/": typing "read" put README.md of
+    -- the project root below docs/README.md and every other README.
+    fzf_opts = { ["--scheme"] = "default" },
     -- The same layout as the list of changed files on Space g.
     winopts = {
       -- Use the whole screen.
@@ -178,13 +183,13 @@ vim.keymap.set("n", "<leader>/", function()
   search_text(keep_search)
 end, { desc = "Search text" })
 
--- Tap Space, then b, to pick one of the open files (buffers) from a list.
-vim.keymap.set("n", "<leader>b", fzf.buffers, { desc = "Open buffers" })
+-- Tap Space, then Shift-b, to pick one of the open files (buffers) from a list.
+vim.keymap.set("n", "<leader>B", fzf.buffers, { desc = "Open buffers" })
 
--- Tap Space, then Shift-b, to see who changed each line of the file and when
+-- Tap Space, then b, to see who changed each line of the file and when
 -- ("blame"). The commit of the selected line is shown below the list, and
 -- Enter jumps to that line in the file.
-vim.keymap.set("n", "<leader>B", fzf.git_blame, { desc = "Git blame" })
+vim.keymap.set("n", "<leader>b", fzf.git_blame, { desc = "Git blame" })
 
 -- The git command that lists the changed files, one per line. Each line
 -- starts with two letters: the first is the staged state of the file and the

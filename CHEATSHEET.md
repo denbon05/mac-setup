@@ -23,7 +23,7 @@ Space / ★        Search for text in every file of the project. What I type
 :FzfLua grep     The same for text exactly as typed, no regex: paste it at
                  "Grep For>", Enter. Typing then filters the lines found,
                  Ctrl-g switches back to the regex search
-Space b ★        Pick one of the open files
+Space Shift-b ★  Pick one of the open files
 Space g ★        List the files changed since the last commit, with the diff
                  on the right. Opens the view I used last (Ctrl-r / s / a)
 Space e ★        Show or hide the file list on the left
@@ -98,7 +98,7 @@ Space o ★          Show or hide the changes inside every open file: deleted
 Ctrl-n / Ctrl-p ★  Jump to the next / previous change in the file and scroll
                    so the whole change is visible
 gh gh              Stage the change under the cursor
-Space Shift-b ★    Who changed each line of the file and when ("blame"). Full
+Space b ★          Who changed each line of the file and when ("blame"). Full
                    screen, the commit below the list. Enter jumps to the line
 :Restore ★         Throw away the unstaged and unsaved changes of the file
                    I am in. The staged ones stay. It asks first
