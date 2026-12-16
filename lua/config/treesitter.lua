@@ -43,6 +43,10 @@ require("nvim-treesitter").install({
   "mermaid",
 })
 
+-- A .jsonl file (one JSON object per line) gets the filetype "jsonl", and no
+-- parser has that name. The json parser reads it fine, so it serves both.
+vim.treesitter.language.register("json", "jsonl")
+
 -- Each time a file is opened, turn tree-sitter highlighting on for it.
 -- pcall means "try it, and ignore the error": a file type that has no parser
 -- installed simply keeps the old highlighting.
