@@ -1,6 +1,6 @@
 # Cheatsheet
 
-Keys are tapped one after another, except `Ctrl`, `Shift` and `Option`, which are held. Caps Lock is `Ctrl` when held and `Esc` when tapped, and Esc turns Caps Lock on and off (Karabiner, see the README). Everything is for Normal mode unless it says otherwise. `Space` `?` opens this file, `q` closes it.
+Keys are tapped one after another, except `Ctrl`, `Shift` and `Option`, which are held. Caps Lock is `Ctrl` when held and `Esc` when tapped, and Esc turns Caps Lock on and off (Karabiner, see the README). Everything is for Normal mode unless it says otherwise. `Space` `?` opens this file, `Space` `?` again or `q` closes it.
 
 Keys marked with ★ are my own shortcuts from this config. The rest are built into Neovim.
 
@@ -115,7 +115,8 @@ Ctrl-o / Ctrl-i ★   Jump back / forward through the places I jumped from,
                     places ahead, like a browser's Back
 [m / ]m ★           Jump up to the name of the function or class the cursor
                     is in / down to the next one (Python, JS, TS)
-grr                 List every place the name is used
+grr ★               List every place the name is used, without the
+                    definition. Only one place: jump there, shown high
 Ctrl-j, then Enter  Go down into that list and jump to the selected place
 o ★                 In that list: jump to the selected place and close the
                     list, shown high
@@ -134,6 +135,12 @@ Esc ★               Clear the search highlights
 %                   Jump from a bracket ( [ { to its pair and back. Not on a
                     bracket: to the next one on the line. d% deletes up to
                     the pair, v% selects it
+g[b / g]b ★         Jump to the opening / closing bracket around the
+                    cursor, of any kind: the [ of a list, the { of a dict
+g[q / g]q ★         The same for quotes
+2g[b ★              The same, one bracket further out; 3g[b two
+g[b, then _ ★       From inside a list or dict to the name it is
+                    assigned to: _ goes to the line's first word
 [( / ])             Jump back to the ( the cursor is inside / forward to its
                     ). [{ / ]} do the same for { }. In f(a, [1, 2]) with the
                     cursor on 2, [( lands on the ( after f. No such jump for
@@ -147,6 +154,19 @@ Ctrl-f / Ctrl-b     Scroll a whole screen down / up
 gg / G              Start / end of the file
 5j / 5k             Five lines down / up. The left margin shows the number
 f + character       Jump to that character on this line
+```
+
+## Fold code
+
+A fold hides a function, class, `if` block or a dict or list that spans several lines, and leaves its first line. `z` looks like a folded sheet of paper. Files open with everything unfolded (★).
+
+```
+za                  Fold or unfold the block the cursor is in
+zc / zo             Fold (close) / unfold (open) it
+zM / zR             Fold everything in the file / unfold everything.
+                    M: "more" folding, R: "reduce" folding
+zj / zk             Jump to the start of the next fold / the end of the
+                    previous one
 ```
 
 ## Read markdown
@@ -178,6 +198,10 @@ i / A / o       Type before the cursor / at the end of the line / on a new
                 line
 Esc             Back to Normal mode
 ciw / ci"       Replace the word / the text inside quotes
+cib / ciq ★     Replace the text inside the nearest bracket ( [ { / the
+                nearest quotes. The cursor may stand before them on the
+                line. d instead of c deletes, y copies, v selects
+cin( / cil( ★   The same for the next / the last ( ) on the line
 dd / dap        Delete the line / the paragraph
 dt + character  Delete up to that character
 d/text + Enter  Delete up to that text, over several lines too. The text

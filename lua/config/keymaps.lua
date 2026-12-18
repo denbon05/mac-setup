@@ -82,9 +82,22 @@ local function color_cheatsheet_keys(buf)
 end
 
 -- Tap Space, then ?, to open the cheatsheet with every shortcut, on the right.
--- stdpath("config") is the folder of this config, ~/.config/nvim.
+-- Space ? again closes it. stdpath("config") is the folder of this config,
+-- ~/.config/nvim.
 map("n", "<leader>?", function()
-  vim.cmd.vsplit(vim.fn.stdpath("config") .. "/CHEATSHEET.md")
+  local cheatsheet_path = vim.fn.stdpath("config") .. "/CHEATSHEET.md"
+
+  -- If a window of this tab already shows the cheatsheet, close it instead of
+  -- opening another one. pcall: Neovim refuses to close the last window, and
+  -- then nothing happens.
+  for _, window in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(window)) == cheatsheet_path then
+      pcall(vim.api.nvim_win_close, window, false)
+      return
+    end
+  end
+
+  vim.cmd.vsplit(cheatsheet_path)
 
   -- Hide the line numbers and the marker column in this window only.
   vim.opt_local.number = false
@@ -94,16 +107,25 @@ map("n", "<leader>?", function()
   -- Hide the markdown symbols, such as the backticks around a key.
   vim.opt_local.conceallevel = 2
 
-  -- Continue a long line on the next row, breaking it between words.
+  -- Continue a line that doesn't fit on the next row, breaking it between
+  -- words, and keep the two columns: the continued part starts under the
+  -- description, not under the key. breakindent indents it like the line
+  -- itself, and "list:-1" indents a key line by the length of what
+  -- formatlistpat matches there: the key and the spaces after it, up to the
+  -- description. A key may contain single spaces ("dt + character"), so the
+  -- match ends at the first two spaces in a row.
   vim.opt_local.wrap = true
   vim.opt_local.linebreak = true
+  vim.opt_local.breakindent = true
+  vim.opt_local.breakindentopt = "list:-1"
+  vim.opt_local.formatlistpat = [[^\S.\{-}\s\{2,}]]
 
   -- Color the keys in the lists. 0 means the current buffer.
   color_cheatsheet_keys(0)
 
   -- In the cheatsheet only, q closes its window.
   map("n", "q", "<cmd>close<CR>", { buffer = true, desc = "Close the cheatsheet" })
-end, { desc = "Open the cheatsheet" })
+end, { desc = "Open or close the cheatsheet" })
 
 -- Tap Space, then z, to turn spell checking on or off in this window. The
 -- letter is z because Neovim's spelling keys start with it: z= suggests a

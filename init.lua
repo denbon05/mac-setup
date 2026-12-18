@@ -54,6 +54,10 @@ require("config.tab")
 -- brackets around text (sa, sd, sr).
 require("config.surround")
 
+-- Run lua/config/ai.lua, which jumps to the nearest brackets or quotes and
+-- edits inside them (g[b, cib, ciq).
+require("config.ai")
+
 -- Run lua/config/format.lua, which adds :Format, to tidy the current file
 -- with the project's own tools (Ruff, or ESLint and Prettier).
 require("config.format")

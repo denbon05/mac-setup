@@ -29,6 +29,14 @@ o.linebreak = true
 -- wrapped line inside a function still looks like part of it.
 o.breakindent = true
 
+-- Open every file with all its folds open: nothing is collapsed until I
+-- press za or zM. 99 means "folds up to 99 levels deep are open".
+o.foldlevelstart = 99
+
+-- A collapsed fold shows its first line with its usual colors, for example
+-- "def check_version(...):", instead of "+-- 12 lines: def check...".
+o.foldtext = ""
+
 -- Make search ignore upper and lower case...
 o.ignorecase = true
 

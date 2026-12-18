@@ -45,36 +45,59 @@ vim.keymap.set("n", "<leader>x", function()
   print("Error messages " .. (show and "shown" or "hidden"))
 end, { desc = "Show or hide error messages" })
 
+-- Jump to one place a server found (gd and grr below), and scroll so that
+-- line is a little above the middle of the window.
+local function jump_to_place(place)
+  -- Remember where I am, so Ctrl-o comes back here.
+  vim.cmd("normal! m'")
+
+  -- Show the file that holds the place in this window.
+  local buf = vim.fn.bufadd(place.filename)
+  vim.bo[buf].buflisted = true
+  vim.api.nvim_win_set_buf(0, buf)
+
+  -- Put the cursor on the name. Columns count from 0 here, hence "- 1".
+  vim.api.nvim_win_set_cursor(0, { place.lnum, place.col - 1 })
+
+  -- Scroll the cursor line a little above the middle of the window.
+  require("config.center")()
+end
+
 -- When a server starts working on a file, set up the extras below for that file.
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
     -- gd means "go to definition": jump to where the name under the cursor is
-    -- defined, and scroll so that line is a little above the middle of the
-    -- window.
+    -- defined.
     vim.keymap.set("n", "gd", function()
       -- on_list receives the places the servers found, instead of jumping itself.
       vim.lsp.buf.definition({
         on_list = function(found)
-          local place = found.items[1]
-
-          -- Remember where I am, so Ctrl-o comes back here.
-          vim.cmd("normal! m'")
-
-          -- Show the file that holds the definition in this window.
-          local buf = vim.fn.bufadd(place.filename)
-          vim.bo[buf].buflisted = true
-          vim.api.nvim_win_set_buf(0, buf)
-
-          -- Put the cursor on the name. Columns count from 0 here, hence "- 1".
-          vim.api.nvim_win_set_cursor(0, { place.lnum, place.col - 1 })
-
-          -- Scroll the cursor line a little above the middle of the window.
-          require("config.center")()
+          jump_to_place(found.items[1])
         end,
       })
     end, { buffer = ev.buf, desc = "Go to definition" })
+
+    -- grr lists the places where the name under the cursor is used. The
+    -- definition itself isn't listed: it isn't a use (includeDeclaration).
+    -- When there is only one place, grr jumps there right away instead of
+    -- opening the list.
+    vim.keymap.set("n", "grr", function()
+      vim.lsp.buf.references({ includeDeclaration = false }, {
+        on_list = function(found)
+          if #found.items == 1 then
+            jump_to_place(found.items[1])
+            return
+          end
+          -- Several places: fill the list at the bottom and open it, as
+          -- Neovim's own grr does. No places: Neovim says so and doesn't
+          -- call this function.
+          vim.fn.setqflist({}, " ", found)
+          vim.cmd("botright copen")
+        end,
+      })
+    end, { buffer = ev.buf, desc = "List the places the name is used" })
 
     -- If this server can suggest completions, open the menu by itself while typing.
     if client:supports_method("textDocument/completion") then

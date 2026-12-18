@@ -32,6 +32,11 @@ fzf.setup({
     -- icon's space less than one after a "/": typing "read" put README.md of
     -- the project root below docs/README.md and every other README.
     fzf_opts = { ["--scheme"] = "default" },
+    -- Start the search line with "> ", not with the project's folder. The
+    -- folder took most of the narrow column, and the typed text went past
+    -- its end. The folder is the one Neovim was started in.
+    cwd_prompt = false,
+    prompt = "> ",
     -- The same layout as the list of changed files on Space g.
     winopts = {
       -- Use the whole screen.
@@ -41,6 +46,9 @@ fzf.setup({
         -- which leaves a narrow column for the file list.
         layout = "horizontal",
         horizontal = "right:70%",
+        -- Continue a long line on the next row, as Space / and Space g do.
+        -- Without this it is cut off.
+        wrap = true,
       },
     },
   },
@@ -90,8 +98,10 @@ vim.keymap.set("n", "<leader>F", function()
   fzf.files({
     -- Tell fd not to read .gitignore.
     no_ignore = true,
-    -- The default fd options, plus the folders to skip.
-    fd_opts = "--color=never --type f --type l --exclude .git --exclude .venv"
+    -- The default fd options, plus the folders to skip. --hidden lets fd
+    -- list files whose name starts with a dot, such as .env: fd skips them
+    -- otherwise, even with no_ignore.
+    fd_opts = "--color=never --hidden --type f --type l --exclude .git --exclude .venv"
       .. " --exclude node_modules --exclude __pycache__ --exclude '.*_cache'",
   })
 end, { desc = "Find files, ignored too" })
@@ -240,6 +250,12 @@ local function show_git_changes(view_name)
     prompt = view.prompt,
     cmd = git_status_cmd .. view.filter,
     previewer = previewer,
+    -- The diff is drawn by fzf, not by Neovim, and fzf's "wrap" from
+    -- winopts below breaks a long line at any character, even inside a
+    -- word. A second --preview-window, added at the end of fzf's command
+    -- line, switches it to "wrap-word", which breaks lines between words:
+    -- fzf adds each --preview-window to the ones before it.
+    fzf_cli_args = "--preview-window=wrap-word",
     winopts = {
       -- Use the whole screen.
       fullscreen = true,

@@ -49,10 +49,19 @@ vim.treesitter.language.register("json", "jsonl")
 
 -- Each time a file is opened, turn tree-sitter highlighting on for it.
 -- pcall means "try it, and ignore the error": a file type that has no parser
--- installed simply keeps the old highlighting.
+-- installed simply keeps the old highlighting. pcall returns true when it
+-- worked, so the folds below are set only for files tree-sitter can read.
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
-    pcall(vim.treesitter.start)
+    if pcall(vim.treesitter.start) then
+      -- Folds: a function, class, if block or multi-line dict or list can
+      -- be collapsed to its first line (za and friends, see the cheatsheet).
+      -- tree-sitter knows where each of them starts and ends. vim.wo[0][0]
+      -- sets the option for this file in this window only, like :setlocal,
+      -- so another file opened later in the window keeps its own folds.
+      vim.wo[0][0].foldmethod = "expr"
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
   end,
 })
 
