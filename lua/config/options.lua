@@ -64,6 +64,11 @@ o.undofile = true
 -- Share copy and paste with macOS. Note that deleting text also copies it.
 o.clipboard = "unnamedplus"
 
+-- In the file list (Space e), show file sizes as 5.1M instead of 5300000
+-- bytes, in qf and in the details view. "H" counts in steps of 1024; "h"
+-- would count in 1000s, but macOS ls doesn't take the option it needs.
+vim.g.netrw_sizestyle = "H"
+
 -- The languages spell checking uses, once Space z turns it on. English comes
 -- with Neovim; the first time, Neovim offers to download Russian: press y.
 o.spelllang = "en,ru"

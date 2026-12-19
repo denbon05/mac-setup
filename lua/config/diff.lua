@@ -51,13 +51,18 @@ local function show_whole_change()
 
   -- cursor is { line, column }. It is restored below, after the scrolling.
   local cursor = vim.api.nvim_win_get_cursor(0)
-  for _, hunk in ipairs(data.hunks) do
+  -- index counts the changes from the top of the file: 1 is the first one.
+  for index, hunk in ipairs(data.hunks) do
     -- The first and last line of this change. A change that only deletes
     -- lines has no lines of its own (buf_count is 0), so it counts as one.
     local first = math.max(hunk.buf_start, 1)
     local last = first + math.max(hunk.buf_count, 1) - 1
 
     if first <= cursor[1] and cursor[1] <= last then
+      -- Say at the bottom which change this is out of how many, such as
+      -- "Change 2/5", like the count after a / search.
+      print(("Change %d/%d"):format(index, #data.hunks))
+
       -- The rows left for the change once scrolloff keeps its lines visible
       -- above and below the cursor.
       local free_rows = vim.api.nvim_win_get_height(0) - 2 * vim.o.scrolloff

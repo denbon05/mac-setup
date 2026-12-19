@@ -13,15 +13,29 @@ fzf.setup({
     -- first line jumps to the last one, Down on the last line to the first.
     ["--cycle"] = true,
   },
+  -- Shift-Down and Shift-Up scroll the preview by half a page, like Ctrl-d
+  -- and Ctrl-u in a file. The default is a whole page, after which it is easy
+  -- to lose your place. A preview is drawn in one of two ways, and each has
+  -- its own list of keys, so both lists set them.
   keymap = {
+    -- The previews Neovim draws in a window of its own: Space f, Space /,
+    -- Space Shift-b. Their key names are written as in Neovim mappings.
+    builtin = {
+      -- true keeps every default key of fzf-lua that is not listed here.
+      true,
+      -- Shift-Down: half a page down.
+      ["<S-down>"] = "preview-half-page-down",
+      -- Shift-Up: half a page up.
+      ["<S-up>"] = "preview-half-page-up",
+    },
+    -- The previews fzf draws, the output of a command such as git diff:
+    -- Space g and Space b. Their key names are written as fzf writes them.
     fzf = {
       -- true keeps every default key of fzf-lua that is not listed here.
       true,
-      -- Shift-Down and Shift-Up scroll the preview by half a page, like
-      -- Ctrl-d and Ctrl-u in a file. The default is a whole page, after
-      -- which it is easy to lose your place. The preview is drawn by fzf,
-      -- not by Neovim, so it can't be animated the way neoscroll does it.
+      -- Shift-Down: half a page down.
       ["shift-down"] = "preview-half-page-down",
+      -- Shift-Up: half a page up.
       ["shift-up"] = "preview-half-page-up",
     },
   },

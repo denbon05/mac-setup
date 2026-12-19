@@ -1,6 +1,7 @@
 -- [m and ]m jump to the name of a function, method or class. Tree-sitter
 -- (see treesitter.lua) finds the names, so the same keys work in Python,
 -- JavaScript and TypeScript. On the name, gd, grr, K and grn work right away.
+-- In JSON and JSONL files they jump to the keys, nested ones included.
 -- In other files [m and ]m keep their built-in meaning.
 
 -- Neovim's own settings for Python give each Python file its own [m and ]m
@@ -34,6 +35,11 @@ local name_queries = {
   -- The same, plus abstract classes, which only TypeScript has.
   typescript = js_names .. "(abstract_class_declaration name: (_) @name)",
   tsx = js_names .. "(abstract_class_declaration name: (_) @name)",
+  -- Every key of an object, "name": in {"name": "Anna"}. JSONL files use
+  -- the json parser too (see treesitter.lua), so they get the same jumps.
+  json = [[
+    (pair key: (_) @name)
+  ]],
 }
 
 -- Return the positions of every name in the current file, from top to
@@ -111,8 +117,8 @@ end
 -- to the next one.
 vim.keymap.set("n", "[m", function()
   jump_to_name(false)
-end, { desc = "Name of the function or class above" })
+end, { desc = "Name of the function or class above (a key in JSON)" })
 
 vim.keymap.set("n", "]m", function()
   jump_to_name(true)
-end, { desc = "Name of the next function or class" })
+end, { desc = "Name of the next function or class (a key in JSON)" })
