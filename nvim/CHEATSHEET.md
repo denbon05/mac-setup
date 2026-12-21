@@ -1,6 +1,6 @@
 # Cheatsheet
 
-Keys are tapped one after another, except `Ctrl`, `Shift` and `Option`, which are held. Caps Lock is `Ctrl` when held and `Esc` when tapped, and Esc turns Caps Lock on and off (Karabiner, see the README). Everything is for Normal mode unless it says otherwise. `Space` `?` opens this file, `Space` `?` again or `q` closes it.
+Keys are tapped one after another, except `Ctrl`, `Shift` and `Option`, which are held. Caps Lock is `Ctrl` when held and `Esc` when tapped, and Esc turns Caps Lock on and off (Karabiner, see the README at the repo's root). Everything is for Normal mode unless it says otherwise. `Space` `?` opens this file, `Space` `?` again or `q` closes it.
 
 Keys marked with ★ are not in plain Neovim: this config or one of its plugins adds them. Keys inside a window that a ★ key opens, such as a search window, carry no ★: none of them is in plain Neovim either. The rest are built into Neovim; some work a little differently here, such as "shown high" below.
 

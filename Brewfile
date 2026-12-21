@@ -1,8 +1,10 @@
-# Everything this config needs from Homebrew.
-# Install it all with one command, run from this folder: brew bundle
+# Everything these Macs need from Homebrew.
 
 # The editor itself.
 brew "neovim"
+
+# Splits the terminal into panes (settings in tmux/).
+brew "tmux"
 
 # File and text search, used by fzf-lua.
 brew "fzf"
@@ -20,18 +22,21 @@ brew "typescript"
 brew "tree-sitter-cli"
 
 # Turns LaTeX math in markdown files ($x^2$) into Unicode text, for
-# render-markdown (lua/config/markdown.lua).
+# render-markdown (nvim/lua/config/markdown.lua).
 brew "utftex"
 
 # The terminal font.
 cask "font-geist-mono"
 
 # Icons only (file types, headings, checkboxes), no letters. In iTerm it is the
-# font for non-ASCII text (see the README).
+# font for non-ASCII text (see nvim/README.md).
 cask "font-symbols-only-nerd-font"
 
 # Shows git diffs with colors and line numbers, in git and in the Space g preview.
 brew "git-delta"
 
-# Turns Caps Lock into Ctrl when held and Esc when tapped (rule in karabiner/).
+# Downloads videos and their audio, for the yv and ya aliases (zsh/aliases.zsh).
+brew "yt-dlp"
+
+# Turns Caps Lock into Ctrl when held and Esc when tapped (settings in karabiner/).
 cask "karabiner-elements"
