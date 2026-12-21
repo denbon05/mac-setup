@@ -100,6 +100,25 @@ fzf.setup({
         },
       },
     },
+    -- Options for :FzfLua git_diff, the list of files changed compared to a
+    -- commit, with the diff of the selected file. The same layout as Space g.
+    diff = {
+      -- The diff is drawn by fzf, whose "wrap" breaks a long line inside a
+      -- word. This switches it to breaking lines between words, as on Space g.
+      fzf_cli_args = "--preview-window=wrap-word",
+      winopts = {
+        -- Use the whole screen.
+        fullscreen = true,
+        preview = {
+          -- Put the diff on the right and give it 70% of the width,
+          -- which leaves a narrow column for the file list.
+          layout = "horizontal",
+          horizontal = "right:70%",
+          -- Continue a long line on the next row. Without this it is cut off.
+          wrap = true,
+        },
+      },
+    },
   },
 })
 

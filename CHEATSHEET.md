@@ -419,6 +419,9 @@ Space s ★          Stage the whole current file. Saves it first
 Space b ★          Show who changed each line of the file and when ("blame").
                    Full screen, the commit below the list.
                    Enter jumps to the line
+:FzfLua git_diff ★  The files changed since the last commit, with the diff on
+                    the right, full screen. New files git doesn't track yet
+                    are left out. ref=main compares with the branch main
 ```
 
 Inside the `Space` `g` list. It is a search window, so `Shift-Down` scrolls the diff and `Enter` opens the file.
