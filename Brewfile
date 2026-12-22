@@ -28,8 +28,8 @@ brew "utftex"
 # The terminal font.
 cask "font-geist-mono"
 
-# Icons only (file types, headings, checkboxes), no letters. In iTerm it is the
-# font for non-ASCII text (see nvim/README.md).
+# Icons only (file types, headings, checkboxes), no letters. For terminals
+# without icons of their own (see nvim/README.md).
 cask "font-symbols-only-nerd-font"
 
 # Shows git diffs with colors and line numbers, in git and in the Space g preview.

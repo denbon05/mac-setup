@@ -114,7 +114,7 @@ The preview:
 Shift-Down / Shift-Up                Scroll the preview by half a page
 Option-Shift-Down / Option-Shift-Up  Scroll the preview by a line
 F4                                   Show or hide the preview
-Option-drag                          Select its text for Cmd-c (iTerm selects)
+Option-drag / Shift-drag            Select its text for Cmd-c (iTerm / Ghostty)
 ```
 
 In `Space` `f`, `Space` `/` and `Space` `Shift-b` the preview is a Neovim window: a click or a drag without `Option` moves the cursor into it. There `y` copies the selection and `Esc` doesn't close the search: `:q` closes the preview, then `Esc` closes the list.

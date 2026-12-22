@@ -11,13 +11,11 @@ git clone git@github.com:denbon05/mac-setup.git ~/Dev/mac-setup
 cd ~/Dev/mac-setup && make setup
 ```
 
-To get the changes from the other Mac: `git pull && make setup`.
+To get the other Mac's changes: `sync-mac` (`make sync`). A new shell says when there is something to pull (checked in the background, at most hourly). Both need the clone at `~/Dev/mac-setup` and an ssh key that needs no passphrase prompt.
 
-On a Mac that still has the old `nvim-config` clone in `~/.config/nvim`, move it aside before the first `make setup`: `mv -n ~/.config/nvim ~/.config/nvim.old`.
+`make setup` installs what `Brewfile` is missing (never upgrades: use `brew upgrade`) and links each tool's folder where the tool reads it: `nvim`, `tmux` and `karabiner` into `~/.config`, `zsh/aliases.zsh` and `zsh/sync-check.zsh` into `~/.oh-my-zsh/custom`. When something is in the way, it changes nothing there and prints the commands to look at it and move it aside.
 
-`make setup` installs everything in `Brewfile` and links each tool's folder where the tool reads it: `nvim`, `tmux` and `karabiner` into `~/.config`, `zsh/aliases.zsh` into `~/.oh-my-zsh/custom`. When something is already in the way, it changes nothing there and prints the commands to look at it and move it aside.
-
-The repo is public, and nvim, tmux and Karabiner are the same on both Macs. Shell settings for one Mac only go in `~/.oh-my-zsh/custom/local.zsh`, outside the repo: oh-my-zsh loads it after `aliases.zsh`.
+The repo is public, and nvim, tmux and Karabiner are the same on both Macs. Shell settings for one Mac only go in `~/.oh-my-zsh/custom/local.zsh`, outside the repo: oh-my-zsh loads it after `aliases.zsh`. Terminals differ too (Ghostty on the work Mac, Rex on the personal one), so their settings stay outside.
 
 ## Karabiner
 
