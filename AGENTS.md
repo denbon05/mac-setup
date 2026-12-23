@@ -14,10 +14,6 @@ Each folder is one tool's live config: `make setup` links it into the place the 
 
 - A key change updates `nvim/CHEATSHEET.md`, following the conventions at its top.
 
-## zsh
-
-- A `.zshrc` line may run `aliases.zsh` as a command, through sh: it holds only POSIX code. zsh-only code goes in its own non-executable file.
-
 ## karabiner
 
 - Karabiner-Elements rewrites `karabiner.json` itself when a setting changes in its window, so its formatting is the one to keep.

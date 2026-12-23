@@ -50,7 +50,6 @@ fi
 # so this script leaves creating it to the installer.
 if [ -d "$HOME/.oh-my-zsh/custom" ]; then
   link zsh/aliases.zsh "$HOME/.oh-my-zsh/custom/aliases.zsh"
-  link zsh/sync-check.zsh "$HOME/.oh-my-zsh/custom/mac-setup-sync.zsh"
 else
   echo "missing ~/.oh-my-zsh: install oh-my-zsh, then run make setup again:"
   echo '          sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'

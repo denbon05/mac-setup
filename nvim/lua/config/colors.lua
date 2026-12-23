@@ -60,9 +60,10 @@ end
 vim.api.nvim_create_autocmd("ColorScheme", { callback = recolor_selection })
 
 -- Light catppuccin-latte by day, dark terafox at night. macOS switches between
--- light and dark by the time of day (Appearance: Auto). The terminal must switch
--- its colors too (Ghostty: theme = light:...,dark:...): Neovim reads its
--- background into the 'background' option on start and on each switch.
+-- light and dark by the time of day (Appearance: Auto), the terminal switches
+-- its colors with it (set up as nvim/README.md says), and Neovim reads the
+-- terminal's background into the 'background' option: on start, and again when
+-- the terminal reports a switch.
 -- terafox is dark only, so it can't follow the terminal on its own.
 local function match_terminal()
   if vim.o.background == "light" then

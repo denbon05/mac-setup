@@ -114,10 +114,10 @@ The preview:
 Shift-Down / Shift-Up                Scroll the preview by half a page
 Option-Shift-Down / Option-Shift-Up  Scroll the preview by a line
 F4                                   Show or hide the preview
-Option-drag / Shift-drag            Select its text for Cmd-c (iTerm / Ghostty)
+Option-drag / Shift-drag             Select its text for Cmd-c (iTerm2 / Ghostty, Rex)
 ```
 
-In `Space` `f`, `Space` `/` and `Space` `Shift-b` the preview is a Neovim window: a click or a drag without `Option` moves the cursor into it. There `y` copies the selection and `Esc` doesn't close the search: `:q` closes the preview, then `Esc` closes the list.
+In `Space` `f`, `Space` `/` and `Space` `Shift-b` the preview is a Neovim window: a click or a plain drag moves the cursor into it. There `y` copies the selection and `Esc` doesn't close the search: `:q` closes the preview, then `Esc` closes the list.
 
 What I type is fzf's search (fzf is the program behind these lists), in every search window except `Space` `/`, where it is a regex:
 

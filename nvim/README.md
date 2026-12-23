@@ -10,9 +10,13 @@ Tested on Neovim 0.13.0 on macOS.
 
 On the first start, Neovim asks before downloading the plugins: press `y`. The syntax parsers are then built in the background, so restart Neovim once more to see the colors. The versions are pinned in `nvim-pack-lock.json`.
 
-The icons (in markdown headings, checkboxes and code blocks) come from Symbols Nerd Font, which the Brewfile installs. Ghostty has them built in. A terminal without them shows empty boxes until told to use it for non-ASCII text; in iTerm: Settings → Profiles → Text → "Use a different font for non-ASCII text" → "Symbols Nerd Font Mono".
+The icons (in markdown headings, checkboxes and code blocks) come from Symbols Nerd Font, which the Brewfile installs. Ghostty and Rex have them built in. iTerm2 shows empty boxes until told to use that font: Settings → Profiles → Text, tick "Use a different font for non-ASCII text" and pick "Symbols Nerd Font Mono".
 
-The colors follow macOS light and dark only if the terminal does. In Ghostty: `theme = light:Catppuccin Latte,dark:Terafox`.
+The colors follow macOS light and dark only if the terminal does:
+
+- iTerm2: Settings → Profiles → Colors, tick "Use separate colors for light and dark mode".
+- Ghostty: `theme = light:Catppuccin Latte,dark:Terafox` in its config.
+- Rex: Settings → Themes, pick one for Light Mode and one for Dark Mode.
 
 For a Python project that uses uv, start Neovim with `uv run nvim .` so basedpyright can find the packages in `.venv`.
 
@@ -36,7 +40,7 @@ delta shows the diffs of `git diff` and of `Space` `g`. Its settings live in `~/
 
 ## Update
 
-After `git pull` and `make setup` in the repo's root, start Neovim, or run `:restart` if it is open. A plugin that was added is downloaded on that start: press `y` when Neovim asks. If the pull changed the version of a plugin that is already installed, run `:lua vim.pack.update(nil, { target = "lockfile" })` and confirm with `:w`.
+`sync-mac` opens Neovim when a plugin is new or at another version than `nvim-pack-lock.json` says. Press `y` if it asks to download a new one, then `:w` to apply the listed versions. If nvim-treesitter is in the list, keep Neovim open until the parsers are built: closing it stops the build halfway. A Neovim that was already open needs `:restart`.
 
 ## Layout
 
@@ -45,6 +49,7 @@ nvim/                      Linked to ~/.config/nvim
 ├── init.lua               Entry point: sets the leader key, loads the modules
 ├── CHEATSHEET.md          Every shortcut I use
 ├── nvim-pack-lock.json    Plugin versions, written by vim.pack
+├── check-plugins.lua      Compares the installed plugins with that list, for make sync
 ├── syntax/
 │   └── cedar.lua          Colors for Cedar and Dogwood policies and Cedar schemas
 └── lua/config/
