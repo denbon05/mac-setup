@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Each folder is one tool's live config: `make setup` links it into the place the tool reads (the list is in `link.sh`), so a file saved here changes the running setup at once. The personal Mac pushes; the work Mac only pulls and runs `make setup`.
+Each folder is one tool's live config: `make setup` links it into the place the tool reads (the list is in `link.sh`), so a file saved here changes the running setup at once. The personal Mac pushes; the work Mac only pulls and runs `make sync`.
 
 - The repo is public, and nvim, tmux and Karabiner are the same on both Macs. Shell settings that are private or true of one Mac go in `~/.oh-my-zsh/custom/local.zsh`, outside the repo.
 - Every new config line gets a plain-English comment on why it is there. In `karabiner.json`, which holds no comments, each rule's `description` says it.

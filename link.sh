@@ -8,7 +8,8 @@ last_created_link=""
 
 # Creates the link only where nothing is in the way: whatever is already there
 # may hold the only copy of some settings, so it is reported with the commands
-# to look at it and move it aside.
+# to look at it and move it aside. The test keeps mv from putting the target
+# inside an existing target.old folder.
 link() {
   source="$repo/$1"
   target="$2"
@@ -17,7 +18,7 @@ link() {
   elif [ -e "$target" ] || [ -L "$target" ]; then
     echo "in use  $target is already there. Compare it, move it aside, run make setup again:"
     echo "          diff -r -x .git $target $source"
-    echo "          mv -n $target $target.old"
+    echo "          test -e $target.old && echo \"$target.old exists\" || mv $target $target.old"
     problem_count=$((problem_count + 1))
   else
     ln -s "$source" "$target"
