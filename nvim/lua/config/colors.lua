@@ -59,6 +59,18 @@ end
 -- After every color scheme load, like the green above.
 vim.api.nvim_create_autocmd("ColorScheme", { callback = recolor_selection })
 
+-- Neovim follows the terminal only while it was the last to set 'background',
+-- and a color scheme sets it too. So hand the option back after every load:
+-- vim.schedule runs outside any script, and Neovim takes that for its own
+-- change. noautocmd, or the change would load the scheme again, endlessly.
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    vim.schedule(function()
+      vim.cmd("noautocmd lua vim.o.background = vim.o.background")
+    end)
+  end,
+})
+
 -- Light catppuccin-latte by day, dark terafox at night. macOS switches between
 -- light and dark by the time of day (Appearance: Auto), the terminal switches
 -- its colors with it (set up as nvim/README.md says), and Neovim reads the
@@ -86,12 +98,11 @@ vim.api.nvim_create_autocmd("OptionSet", {
   callback = match_terminal,
 })
 
--- Switch it on once startup is over. Neovim stops following the terminal if
--- the config sets 'background' itself, and it checks that when startup ends.
--- catppuccin-latte sets 'background' in a way that counts as the config's,
--- so picking it during startup froze Neovim in light colors after dark
--- came. To go back to one scheme that follows the terminal, delete the
--- lines above and put vim.cmd.colorscheme("vscode") here.
+-- Switch it on once startup is over. During startup the terminal is still
+-- answering, and one answer between the load and the hand-back above is enough
+-- for Neovim to stop following it. To go back to one scheme that follows the
+-- terminal, delete the lines from "Light catppuccin-latte" down and put
+-- vim.cmd.colorscheme("vscode") here.
 if vim.v.vim_did_enter == 1 then
   -- The config is sourced again in a running Neovim.
   match_terminal()
