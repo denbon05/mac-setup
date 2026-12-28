@@ -69,6 +69,10 @@ o.clipboard = "unnamedplus"
 -- would count in 1000s, but macOS ls doesn't take the option it needs.
 vim.g.netrw_sizestyle = "H"
 
+-- Hide the help at the top of the file list (Space e). I in the list shows it
+-- and hides it again.
+vim.g.netrw_banner = 0
+
 -- The languages spell checking uses, once Space z turns it on. English comes
 -- with Neovim; the first time, Neovim offers to download Russian: press y.
 o.spelllang = "en,ru"

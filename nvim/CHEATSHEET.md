@@ -51,10 +51,10 @@ p      Preview the file in a window above, the cursor stays in the list.
 x      Open the file in its macOS app (Preview, Excel, Pages). For PDF, Word,
        Excel: Neovim can't show them
 qf     Show the file's size (5.1M) and date at the bottom
-%      Make a new file in the folder shown at the top: it asks the name and
+%      Make a new file in the folder the list shows: it asks the name and
        opens the file. It appears on disk when I save it. To make it in a
        subfolder, go into that folder first
-d      Make a new folder (directory), in the folder shown at the top too
+d      Make a new folder (directory), in the folder the list shows too
 R      Rename the file or folder under the cursor. Change the folder in the
        path to move it
 mf mt  Mark a file with mf, then the folder to put it in with mt. Then mc
@@ -69,7 +69,8 @@ Space y p ★  Copy the full path of the file or folder under the cursor. Not in
 gh     Show or hide the files that start with a dot (.env, .github)
 s / r  Sort by name, time or size / reverse the order
 i      Switch the view: list, details, columns, tree
-I      Show or hide the help at the top
+I      Show or hide the help at the top, with the folder's path. It is hidden
+       at first
 F5 ★   Refresh the list: files made outside Neovim show up only then. Space e
        twice does it too, but goes back to the project folder
 ```
