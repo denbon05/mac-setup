@@ -276,6 +276,28 @@ vim.api.nvim_create_autocmd("FileType", {
     -- The file list may have taken Ctrl-l before this runs: take it back.
     map("n", "<C-l>", "<C-w>l", { buffer = args.buf })
 
+    -- Space y p copies the full path of the file or folder on the cursor
+    -- line. The general Space y p, further down, would copy the path of the
+    -- folder the list shows.
+    map("n", "<leader>yp", function()
+      -- In the tree view (i) the folder of a name is unknown, as in
+      -- trash_in_file_list above.
+      if vim.w.netrw_liststyle == 3 then
+        print("Space y p doesn't work in the tree view: press i to switch the view")
+        return
+      end
+      -- The help lines at the top hold no name: "." stands for the folder.
+      local name = "."
+      if vim.fn.line(".") >= (vim.w.netrw_bannercnt or 1) then
+        -- Without the sign the list adds after some names, such as / or *.
+        name = vim.fn["netrw#Call"]("NetrwGetWord"):gsub("[/@=|*]$", "")
+      end
+      -- normalize turns the lines ./ and ../ into real folder paths.
+      local path = vim.fs.normalize(vim.fs.joinpath(vim.b.netrw_curdir, name))
+      vim.fn.setreg("+", path)
+      print("Copied: " .. path)
+    end, { buffer = args.buf, desc = "Copy the path of the file under the cursor" })
+
     -- D, and the Delete key (fn-Backspace), move to the Trash. See
     -- trash_in_file_list above.
     for _, key in ipairs({ "D", "<Del>" }) do

@@ -64,6 +64,8 @@ D      Move to the Trash. It asks first: press y. Takes the files marked with
        mf, or the lines selected with V, or the cursor line. A folder goes
        with all inside. Finder's Put Back restores them. Not in the
        tree view (i). The Delete key (fn-Backspace) does the same
+Space y p ★  Copy the full path of the file or folder under the cursor. Not in
+       the tree view (i)
 gh     Show or hide the files that start with a dot (.env, .github)
 s / r  Sort by name, time or size / reverse the order
 i      Switch the view: list, details, columns, tree
@@ -353,7 +355,8 @@ The changes show in the file while I type the command; `Esc` cancels.
 V / v        Select lines / characters (Visual mode)
 y            Copy the selection
 p            Paste
-Space y p ★  Copy the full path of the current file
+Space y p ★  Copy the full path of the current file, or in the file list
+             (Space e) of the file under the cursor
 ```
 
 Everything copied with `y` or deleted with `dd` and `x` lands in the macOS clipboard.
